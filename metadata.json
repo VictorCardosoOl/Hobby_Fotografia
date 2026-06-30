@@ -1,0 +1,6 @@
+{
+  "name": "Award-Winning Photographer Portfolio",
+  "description": "A premium, minimalist portfolio website for a photographer, featuring an elegant 'awards' aesthetic with smooth animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
