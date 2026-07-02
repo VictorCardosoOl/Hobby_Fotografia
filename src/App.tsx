@@ -14,7 +14,7 @@ export default function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/client/:id" element={<ClientGallery />} />
+          <Route path="/album/:id" element={<ClientGallery />} />
         </Routes>
       </Router>
     </SmoothScroll>

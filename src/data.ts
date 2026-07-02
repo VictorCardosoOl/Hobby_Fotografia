@@ -1,45 +1,93 @@
-export const PORTFOLIO = [
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  category: string;
+  url: string;
+  aspect: 'portrait' | 'landscape';
+  date?: string;
+  location?: string;
+  images?: string[];
+}
+
+export const PORTFOLIO: PortfolioItem[] = [
   {
-    id: 1,
+    id: 'ethereal-shadows',
     title: 'Ethereal Shadows',
     category: 'Editorial',
     url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200&h=1600',
     aspect: 'portrait',
+    date: '10 Outubro, 2025',
+    location: 'São Paulo, SP',
+    images: [
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
   {
-    id: 2,
+    id: 'neon-nights',
     title: 'Neon Nights',
     category: 'Street',
     url: 'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&q=80&w=1600&h=1200',
     aspect: 'landscape',
+    date: '15 Novembro, 2025',
+    location: 'Tokyo, JP',
+    images: [
+      'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
   {
-    id: 3,
+    id: 'silent-peaks',
     title: 'Silent Peaks',
     category: 'Landscape',
     url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1200&h=1600',
     aspect: 'portrait',
+    date: '02 Dezembro, 2025',
+    location: 'Patagonia, CL',
+    images: [
+      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
   {
-    id: 4,
+    id: 'the-artisan',
     title: 'The Artisan',
     category: 'Portrait',
     url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200&h=1600',
     aspect: 'portrait',
+    date: '10 Janeiro, 2026',
+    location: 'Lisboa, PT',
+    images: [
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
   {
-    id: 5,
+    id: 'monochrome-echo',
     title: 'Monochrome Echo',
     category: 'Architecture',
     url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600&h=1200',
     aspect: 'landscape',
+    date: '20 Fevereiro, 2026',
+    location: 'New York, USA',
+    images: [
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
   {
-    id: 6,
+    id: 'velvet-horizon',
     title: 'Velvet Horizon',
     category: 'Fashion',
     url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200&h=1600',
     aspect: 'portrait',
+    date: '05 Março, 2026',
+    location: 'Paris, FR',
+    images: [
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
+    ]
   },
 ];
 

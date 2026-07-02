@@ -1,17 +1,18 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { PortfolioItem } from '../data';
 
 interface GalleryCardProps {
   item: PortfolioItem;
-  onClick: () => void;
   index: number;
 }
 
-export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onClick, index }) => {
+export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const navigate = useNavigate();
   
   // 1. Detectar Scroll
   const { scrollYProgress } = useScroll({
@@ -36,7 +37,7 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onClick, index }
   return (
     <div 
       ref={containerRef} 
-      onClick={onClick} 
+      onClick={() => navigate(`/album/${item.id}`)} 
       className={`group cursor-pointer py-12 flex flex-col gap-5 ${
         item.aspect === 'landscape' ? 'md:col-span-2' : ''
       }`}
@@ -67,19 +68,23 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onClick, index }
         {/* Mood overlay */}
         <div className="absolute inset-0 bg-ink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-        {/* Liquid Glass Revealer */}
-        <div className="absolute bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:right-8 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 ease-[0.16,1,0.3,1] z-10 pointer-events-none">
-          <div className="liquid-glass p-4 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 pointer-events-auto">
-            <div>
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-neutral-500 mb-2 block">{item.category}</span>
-              <motion.h3 layoutId={`title-${item.id}`} className="font-serif text-2xl md:text-4xl text-ink font-normal">{item.title}</motion.h3>
-            </div>
-            <span className="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center group-hover:bg-vibrant-yellow transition-colors duration-500 shrink-0 bg-white/50">
-              <ArrowUpRight className="w-5 h-5 text-ink" />
-            </span>
-          </div>
+        {/* Botão Hover Center com Pulse */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500 z-10">
+           <div className="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/40 shadow-xl group-hover:animate-award-pulse">
+             <ArrowUpRight className="w-8 h-8" />
+           </div>
         </div>
       </motion.div>
+
+      {/* Título com LayoutId */}
+      <div className="flex justify-between items-baseline px-4 mt-2">
+        <motion.h3 layoutId={`title-${item.id}`} className="font-serif text-3xl md:text-5xl text-ink">
+          {item.title}
+        </motion.h3>
+        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-ink bg-surface-alt border border-neutral-200 px-4 py-2 organic-shape-slow">
+          {item.category}
+        </span>
+      </div>
     </div>
   );
 };
