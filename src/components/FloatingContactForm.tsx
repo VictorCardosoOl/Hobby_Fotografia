@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { X, MessageCircle } from 'lucide-react';
+import { siteConfig } from '../config';
 
 export default function FloatingContactForm() {
   const [isVisible, setIsVisible] = useState(false);
@@ -28,8 +29,8 @@ export default function FloatingContactForm() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Olá Victor! Gostaria de solicitar um orçamento.\n\n*Nome:* ${name}\n*Tipo de Evento:* ${eventType}`;
-    const url = `https://wa.me/5511999999999?text=${encodeURIComponent(text)}`;
+    const text = `${siteConfig.contact.messageTemplate}\n\n*Nome:* ${name}\n*Tipo de Evento:* ${eventType}`;
+    const url = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
     setIsVisible(false);
     setIsDismissed(true);

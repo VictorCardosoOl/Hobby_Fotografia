@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Instagram, Mail, Twitter } from 'lucide-react';
+import { siteConfig } from '../config';
 
 export default function Footer() {
   return (
@@ -15,26 +16,23 @@ export default function Footer() {
         >
           <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light tracking-wide">Let's <span className="italic text-neutral-400">Create</span>.</h2>
           <a 
-            href="mailto:contact@victorcunha.com" 
+            href={`mailto:${siteConfig.email}`} 
             className="inline-block text-lg md:text-xl font-medium text-neutral-400 hover:text-white transition-colors border-b border-neutral-800 hover:border-white pb-1"
           >
-            contact@victorcunha.com
+            {siteConfig.email}
           </a>
         </motion.div>
 
         <div className="w-full flex flex-col md:flex-row justify-between items-center gap-8 pt-8 border-t border-neutral-900">
           <p className="text-xs text-neutral-600 uppercase tracking-widest">
-            © {new Date().getFullYear()} Victor Cunha. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
           
           <div className="flex gap-6">
-            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
+            <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-accent transition-colors">
               <Instagram className="w-5 h-5" />
             </a>
-            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
+            <a href={`mailto:${siteConfig.email}`} className="text-neutral-500 hover:text-accent transition-colors">
               <Mail className="w-5 h-5" />
             </a>
           </div>

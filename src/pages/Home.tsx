@@ -18,9 +18,9 @@ export default function Home() {
       <main className="min-h-screen bg-surface">
         <NavBar />
         <Hero />
-        <About />
-        <Services />
         <Gallery />
+        <Services />
+        <About />
         <Contact />
         <Footer />
         <FloatingContactForm />

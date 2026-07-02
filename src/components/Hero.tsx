@@ -1,9 +1,13 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDown } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
+import { siteConfig } from '../config';
+import gsap from 'gsap';
 
 export default function Hero() {
   const ref = useRef(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
@@ -11,6 +15,26 @@ export default function Hero() {
 
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  useEffect(() => {
+    if (!titleRef.current) return;
+    
+    // Animação de revelação letra por letra ou palavra por palavra com GSAP
+    const chars = titleRef.current.querySelectorAll('.char');
+    
+    gsap.fromTo(chars, 
+      { opacity: 0, y: 50, rotateX: -90 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        rotateX: 0, 
+        stagger: 0.05, 
+        duration: 1.2, 
+        ease: "power4.out",
+        delay: 0.3
+      }
+    );
+  }, []);
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden bg-surface flex items-center justify-center">
@@ -36,20 +60,27 @@ export default function Hero() {
           Fine Art & Editorial
         </motion.p>
         
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-6xl md:text-8xl lg:text-[10rem] tracking-tight text-ink mb-12 leading-[0.9]"
+        <h1
+          ref={titleRef}
+          className="font-serif text-6xl md:text-8xl lg:text-[10rem] tracking-tight text-ink mb-12 leading-[0.9] flex flex-wrap justify-center gap-x-4 md:gap-x-8"
+          style={{ perspective: "1000px" }}
         >
-          Victor 
-          <span className="italic font-light ml-4 md:ml-8 text-neutral-600">Cunha</span>
-        </motion.h1>
+          <span className="flex">
+            {siteConfig.firstName.split('').map((char, i) => (
+              <span key={`f-${i}`} className="char inline-block origin-bottom">{char}</span>
+            ))}
+          </span>
+          <span className="italic font-light text-neutral-600 flex">
+            {siteConfig.lastName.split('').map((char, i) => (
+              <span key={`l-${i}`} className="char inline-block origin-bottom">{char}</span>
+            ))}
+          </span>
+        </h1>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col sm:flex-row gap-6 items-center"
         >
           <a 

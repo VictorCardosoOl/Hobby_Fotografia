@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { AWARDS } from '../data';
+import { siteConfig } from '../config';
 
 export default function About() {
   return (
@@ -19,7 +20,7 @@ export default function About() {
               Capturing the <span className="italic font-light text-neutral-500">invisible</span> spaces between moments.
             </h2>
             <p className="text-neutral-600 font-sans text-lg md:text-xl leading-relaxed font-light max-w-lg">
-              Based in São Paulo, working globally. Focusing on editorial, fashion, and fine art photography with an emphasis on raw emotion and architectural light.
+              Based in {siteConfig.location}, working globally. Focusing on editorial, fashion, and fine art photography with an emphasis on raw emotion and architectural light.
             </p>
           </div>
           
@@ -27,13 +28,13 @@ export default function About() {
             <div className="w-28 h-36 rounded-t-full overflow-hidden bg-neutral-200 shrink-0 border border-neutral-300">
               <img 
                 src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400" 
-                alt="Victor Cunha"
+                alt={siteConfig.name}
                 className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply" 
               />
             </div>
             <div>
-              <p className="text-ink font-serif text-2xl italic tracking-wider">Victor Cunha</p>
-              <p className="text-neutral-500 font-medium text-[10px] tracking-[0.3em] uppercase mt-2">Diretor Criativo & Fotógrafo</p>
+              <p className="text-ink font-serif text-2xl italic tracking-wider">{siteConfig.name}</p>
+              <p className="text-neutral-500 font-medium text-[10px] tracking-[0.3em] uppercase mt-2">{siteConfig.role}</p>
             </div>
           </div>
         </motion.div>

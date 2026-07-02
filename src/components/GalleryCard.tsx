@@ -1,8 +1,12 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { PortfolioItem } from '../data';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface GalleryCardProps {
   item: PortfolioItem;
@@ -11,6 +15,7 @@ interface GalleryCardProps {
 
 export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const navigate = useNavigate();
   
@@ -31,8 +36,29 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index }) => {
     [0, 1],
     ["inset(15% 10% 15% 10% round 40px)", "inset(0% 0% 0% 0% round 0px)"]
   );
-  const scale = useTransform(smoothProgress, [0, 1], [0.95, 1.05]);
   const yParallax = useTransform(smoothProgress, [0, 1], isMobile ? ["0%", "0%"] : ["-30%", "30%"]);
+
+  useEffect(() => {
+    if (!titleRef.current) return;
+    
+    const chars = titleRef.current.querySelectorAll('.char');
+    
+    gsap.fromTo(chars,
+      { opacity: 0, y: 40, rotateX: -90 },
+      {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        stagger: 0.03,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+        }
+      }
+    );
+  }, []);
 
   return (
     <div 
@@ -76,10 +102,17 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index }) => {
         </div>
       </motion.div>
 
-      {/* Título com LayoutId */}
+      {/* Título com LayoutId e GSAP Reveal */}
       <div className="flex flex-col md:flex-row md:justify-between md:items-end px-4 mt-2 gap-2">
-        <motion.h3 layoutId={`title-${item.id}`} className="font-serif italic text-4xl md:text-5xl text-ink font-light tracking-wide">
-          {item.title}
+        <motion.h3 
+          layoutId={`title-${item.id}`} 
+          ref={titleRef}
+          className="font-serif italic text-4xl md:text-5xl text-ink font-light tracking-wide flex flex-wrap"
+          style={{ perspective: "1000px" }}
+        >
+          {item.title.split('').map((char, i) => (
+            <span key={i} className="char inline-block origin-bottom">{char === ' ' ? '\u00A0' : char}</span>
+          ))}
         </motion.h3>
         <span className="text-xs tracking-[0.3em] uppercase text-neutral-500 font-medium">
           {item.category}

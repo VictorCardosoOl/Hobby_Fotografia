@@ -1,5 +1,6 @@
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { useState } from 'react';
+import { siteConfig } from '../config';
 
 export default function NavBar() {
   const { scrollY } = useScroll();
@@ -34,8 +35,8 @@ export default function NavBar() {
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="font-serif text-2xl md:text-3xl text-ink flex items-center gap-2 group">
-           <span className="font-normal group-hover:opacity-70 transition-opacity">Victor</span>
-           <span className="italic font-light">Cunha</span>
+           <span className="font-normal group-hover:opacity-70 transition-opacity">{siteConfig.firstName}</span>
+           <span className="italic font-light">{siteConfig.lastName}</span>
         </a>
         <div className="hidden md:flex items-center gap-10">
           <a href="#about" className="text-[11px] font-medium tracking-[0.25em] uppercase text-ink/70 hover:text-ink transition-colors">Sobre</a>
