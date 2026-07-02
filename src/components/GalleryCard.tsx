@@ -77,11 +77,11 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index }) => {
       </motion.div>
 
       {/* Título com LayoutId */}
-      <div className="flex justify-between items-baseline px-4 mt-2">
-        <motion.h3 layoutId={`title-${item.id}`} className="font-serif text-3xl md:text-5xl text-ink">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-end px-4 mt-2 gap-2">
+        <motion.h3 layoutId={`title-${item.id}`} className="font-serif italic text-4xl md:text-5xl text-ink font-light tracking-wide">
           {item.title}
         </motion.h3>
-        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-ink bg-surface-alt border border-neutral-200 px-4 py-2 organic-shape-slow">
+        <span className="text-xs tracking-[0.3em] uppercase text-neutral-500 font-medium">
           {item.category}
         </span>
       </div>

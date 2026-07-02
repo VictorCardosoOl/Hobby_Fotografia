@@ -11,9 +11,9 @@ export default function Gallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="mb-20 flex justify-between items-end"
+          className="mb-20 flex justify-between items-end border-b border-neutral-200 pb-12"
         >
-          <h2 className="font-serif text-5xl md:text-7xl text-ink">Selected <span className="relative inline-block"><span className="absolute inset-0 bg-vibrant-yellow organic-shape scale-110 -z-10 opacity-80" /><span className="italic font-light">Works</span></span></h2>
+          <h2 className="font-serif text-5xl md:text-7xl text-ink tracking-wide">Selected <span className="italic font-light text-neutral-500">Works</span></h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">

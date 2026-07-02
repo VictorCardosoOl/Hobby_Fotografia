@@ -48,7 +48,7 @@ export default function FloatingContactForm() {
         >
           <div className="bg-ink p-5 flex justify-between items-center text-white">
             <h4 className="font-serif text-xl flex items-center gap-3">
-              <MessageCircle className="w-5 h-5 text-vibrant-yellow" />
+              <MessageCircle className="w-5 h-5 text-accent" />
               Vamos conversar?
             </h4>
             <button 
@@ -72,12 +72,12 @@ export default function FloatingContactForm() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all placeholder:text-neutral-400 shadow-sm" 
+                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all placeholder:text-neutral-400 shadow-sm" 
               />
               <select 
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
-                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all appearance-none cursor-pointer shadow-sm"
+                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all appearance-none cursor-pointer shadow-sm"
               >
                 <option value="Casamento">Casamento / Elopement</option>
                 <option value="Editorial">Editorial / Moda</option>

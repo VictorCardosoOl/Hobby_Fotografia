@@ -15,8 +15,8 @@ export default function About() {
           className="space-y-12"
         >
           <div className="space-y-8">
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
-              Capturing the <span className="relative inline-block mx-2"><span className="absolute inset-0 bg-vibrant-yellow organic-shape scale-110 -z-10 opacity-80" /><span className="italic font-light">invisible</span></span> spaces between moments.
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-tight tracking-wide">
+              Capturing the <span className="italic font-light text-neutral-500">invisible</span> spaces between moments.
             </h2>
             <p className="text-neutral-600 font-sans text-lg md:text-xl leading-relaxed font-light max-w-lg">
               Based in São Paulo, working globally. Focusing on editorial, fashion, and fine art photography with an emphasis on raw emotion and architectural light.
@@ -24,16 +24,16 @@ export default function About() {
           </div>
           
           <div className="flex items-center gap-8 mt-12">
-            <div className="w-28 h-28 organic-shape overflow-hidden bg-neutral-200 shrink-0 border-4 border-white shadow-xl">
+            <div className="w-28 h-36 rounded-t-full overflow-hidden bg-neutral-200 shrink-0 border border-neutral-300">
               <img 
                 src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400" 
                 alt="Victor Cunha"
-                className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply scale-110" 
+                className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply" 
               />
             </div>
             <div>
-              <p className="text-ink font-serif text-2xl italic">Victor Cunha</p>
-              <p className="text-neutral-500 font-medium text-xs tracking-[0.2em] uppercase mt-2">Diretor Criativo & Fotógrafo</p>
+              <p className="text-ink font-serif text-2xl italic tracking-wider">Victor Cunha</p>
+              <p className="text-neutral-500 font-medium text-[10px] tracking-[0.3em] uppercase mt-2">Diretor Criativo & Fotógrafo</p>
             </div>
           </div>
         </motion.div>
@@ -48,7 +48,7 @@ export default function About() {
         >
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-ink mb-8 flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-vibrant-yellow"></span>
+              <span className="w-2 h-2 rounded-full bg-accent"></span>
               Selected Recognition
             </h3>
             <ul className="space-y-6">

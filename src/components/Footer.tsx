@@ -13,10 +13,10 @@ export default function Footer() {
           transition={{ duration: 0.8 }}
           className="text-center mb-24 space-y-8"
         >
-          <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white">Let's <span className="italic text-ink bg-vibrant-yellow px-4 inline-block transform -rotate-1 rounded-sm">Create</span>.</h2>
+          <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light tracking-wide">Let's <span className="italic text-neutral-400">Create</span>.</h2>
           <a 
             href="mailto:contact@victorcunha.com" 
-            className="inline-block text-lg md:text-xl font-medium text-neutral-400 hover:text-vibrant-yellow transition-colors border-b border-neutral-800 hover:border-vibrant-yellow pb-1"
+            className="inline-block text-lg md:text-xl font-medium text-neutral-400 hover:text-white transition-colors border-b border-neutral-800 hover:border-white pb-1"
           >
             contact@victorcunha.com
           </a>
@@ -28,13 +28,13 @@ export default function Footer() {
           </p>
           
           <div className="flex gap-6">
-            <a href="#" className="text-neutral-500 hover:text-vibrant-yellow transition-colors">
+            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
               <Instagram className="w-5 h-5" />
             </a>
-            <a href="#" className="text-neutral-500 hover:text-vibrant-yellow transition-colors">
+            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="#" className="text-neutral-500 hover:text-vibrant-yellow transition-colors">
+            <a href="#" className="text-neutral-500 hover:text-accent transition-colors">
               <Mail className="w-5 h-5" />
             </a>
           </div>

@@ -71,9 +71,9 @@ export default function Contact() {
             <span className="text-xs font-bold tracking-[0.2em] uppercase text-neutral-500 mb-6 block flex items-center gap-3">
               Suporte & Contato
             </span>
-            <h2 className="font-serif text-6xl md:text-7xl lg:text-[5rem] text-ink leading-[0.85] mb-8">
+            <h2 className="font-serif text-6xl md:text-7xl lg:text-[5rem] text-ink leading-[0.85] mb-8 tracking-wide">
               Dúvidas <br/>
-              <span className="italic font-light opacity-50 relative inline-block mt-2">
+              <span className="italic font-light opacity-50 relative inline-block mt-2 text-neutral-500">
                 Frequentes
               </span>
             </h2>
@@ -154,7 +154,7 @@ export default function Contact() {
                 <X className="w-6 h-6" />
               </button>
               
-              <h3 className="font-serif text-3xl text-ink font-normal mb-2">Solicitar <span className="relative inline-block"><span className="absolute inset-0 bg-vibrant-yellow organic-shape scale-110 -z-10 opacity-80" /><span className="italic">Orçamento</span></span></h3>
+              <h3 className="font-serif text-3xl text-ink font-light mb-2 tracking-wide">Solicitar <span className="italic text-neutral-500">Orçamento</span></h3>
               <p className="text-neutral-500 font-normal text-sm mb-8">
                 Preencha os detalhes abaixo. Você será redirecionado para o WhatsApp com uma mensagem pré-formatada.
               </p>
@@ -167,7 +167,7 @@ export default function Contact() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all" 
+                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all" 
                   />
                 </div>
                 <div className="space-y-2">
@@ -175,7 +175,7 @@ export default function Contact() {
                   <select 
                     value={eventType}
                     onChange={(e) => setEventType(e.target.value)}
-                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all appearance-none cursor-pointer"
+                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all appearance-none cursor-pointer"
                   >
                     <option value="Casamento" className="bg-white">Casamento / Elopement</option>
                     <option value="Editorial" className="bg-white">Editorial / Moda</option>
@@ -190,7 +190,7 @@ export default function Contact() {
                     placeholder="Ex: 24/10/2026"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all placeholder:text-neutral-400" 
+                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all placeholder:text-neutral-400" 
                   />
                 </div>
                 <div className="space-y-2">
@@ -199,7 +199,7 @@ export default function Contact() {
                     rows={3}
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-vibrant-yellow transition-all resize-none"
+                    className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
                   ></textarea>
                 </div>
                 <button type="submit" className="w-full liquid-glass-solid px-8 py-4 text-xs tracking-widest uppercase font-medium flex items-center justify-center gap-3 shadow-lg">

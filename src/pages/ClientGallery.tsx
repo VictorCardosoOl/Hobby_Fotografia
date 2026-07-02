@@ -48,14 +48,14 @@ export default function ClientGallery() {
           className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-8"
         >
           <div>
-            <Link to="/" className="inline-flex items-center text-xs font-bold tracking-[0.2em] uppercase text-neutral-500 hover:text-ink transition-colors mb-8 group">
+            <Link to="/" className="inline-flex items-center text-[10px] font-medium tracking-[0.3em] uppercase text-neutral-500 hover:text-ink transition-colors mb-8 group">
               <ArrowLeft className="w-4 h-4 mr-3 transform group-hover:-translate-x-2 transition-transform" />
               Voltar ao Portfólio
             </Link>
-            <motion.h1 layoutId={`title-${gallery.id}`} className="font-serif text-6xl md:text-8xl lg:text-[7rem] text-ink font-normal leading-[0.9] mb-6">{gallery.title}</motion.h1>
-            <p className="font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-neutral-500 flex items-center gap-3">
+            <motion.h1 layoutId={`title-${gallery.id}`} className="font-serif italic text-6xl md:text-8xl lg:text-[7rem] text-ink font-light leading-[0.9] mb-6 tracking-wide">{gallery.title}</motion.h1>
+            <p className="font-sans text-[11px] font-medium tracking-[0.3em] uppercase text-neutral-500 flex items-center gap-3">
               <span>{gallery.location || 'Brasil'}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-vibrant-yellow"></span>
+              <span className="text-neutral-300">/</span>
               <span>{gallery.date || '2026'}</span>
             </p>
           </div>

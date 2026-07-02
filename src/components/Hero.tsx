@@ -40,13 +40,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-6xl md:text-8xl lg:text-[10rem] tracking-tighter text-ink mb-12 leading-[0.9]"
+          className="font-serif text-6xl md:text-8xl lg:text-[10rem] tracking-tight text-ink mb-12 leading-[0.9]"
         >
           Victor 
-          <div className="relative inline-block ml-4 md:ml-8">
-            <span className="absolute inset-0 bg-vibrant-yellow organic-shape-slow scale-110 -z-10 opacity-80" />
-            <span className="italic font-light">Cunha</span>
-          </div>
+          <span className="italic font-light ml-4 md:ml-8 text-neutral-600">Cunha</span>
         </motion.h1>
 
         <motion.div
@@ -79,7 +76,7 @@ export default function Hero() {
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="bg-vibrant-yellow p-3 rounded-full shadow-lg"
+            className="bg-accent p-3 rounded-full shadow-lg"
           >
             <ArrowDown className="w-4 h-4 text-ink" />
           </motion.div>
