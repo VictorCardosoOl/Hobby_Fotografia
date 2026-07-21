@@ -79,7 +79,6 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index, onClick }
 
       <div className="flex flex-col md:flex-row md:justify-between md:items-end px-4 mt-2 gap-2">
         <motion.h3 
-          layoutId={`title-${item.id}`} 
           className="font-serif italic text-[clamp(2rem,4vw,3.5rem)] text-ink font-normal tracking-normal flex flex-wrap"
           style={{ perspective: "1000px" }}
         >

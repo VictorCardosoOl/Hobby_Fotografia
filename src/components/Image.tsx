@@ -9,6 +9,7 @@ interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   imageClassName?: string;
   onClick?: () => void;
   layoutId?: string;
+  priority?: boolean;
 }
 
 export function Image({ 
@@ -19,14 +20,20 @@ export function Image({
   imageClassName = '', 
   onClick,
   layoutId,
+  priority = false,
   ...props 
 }: ImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(priority || !!layoutId);
+  const [isInView, setIsInView] = useState(priority || !!layoutId);
   const imgRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (priority || layoutId) {
+      setIsInView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -35,7 +42,7 @@ export function Image({
         }
       },
       {
-        rootMargin: '50px',
+        rootMargin: '200px',
       }
     );
 
@@ -46,7 +53,7 @@ export function Image({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [priority, layoutId]);
 
   return (
     <div 
@@ -56,7 +63,7 @@ export function Image({
       onClick={onClick}
     >
       <AnimatePresence>
-        {!isLoaded && (
+        {!isLoaded && !layoutId && (
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -79,7 +86,7 @@ export function Image({
           onLoad={() => setIsLoaded(true)}
           className={`
             w-full h-full object-cover transition-opacity duration-700
-            ${isLoaded ? 'opacity-100' : 'opacity-0'}
+            ${isLoaded || layoutId ? 'opacity-100' : 'opacity-0'}
             ${aspectRatio ? 'absolute inset-0' : ''}
             ${imageClassName}
           `}

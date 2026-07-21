@@ -43,6 +43,7 @@ export default function ClientGallery() {
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image 
             layoutId={`image-${gallery.id}`}
+            priority
             src={gallery.url} 
             alt="Cover" 
             className="w-full h-full opacity-30 mix-blend-luminosity"
@@ -62,7 +63,7 @@ export default function ClientGallery() {
               <ArrowLeft className="w-4 h-4 mr-3 transform group-hover:-translate-x-2 transition-transform" />
               Voltar ao Portfólio
             </Link>
-            <motion.h1 layoutId={`title-${gallery.id}`} className="font-serif italic text-[clamp(3rem,8vw,7rem)] text-ink font-normal leading-[0.95] mb-6 tracking-normal">{gallery.title}</motion.h1>
+            <motion.h1 className="font-serif italic text-[clamp(3rem,8vw,7rem)] text-ink font-normal leading-[0.95] mb-6 tracking-normal">{gallery.title}</motion.h1>
             <p className="font-sans text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase text-neutral-500 flex items-center gap-3">
               <span>{gallery.location || 'Brasil'}</span>
               <span className="text-neutral-300">/</span>
