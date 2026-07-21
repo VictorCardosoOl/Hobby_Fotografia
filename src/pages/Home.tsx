@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import NavBar from '../components/NavBar';
 import Hero from '../components/Hero';
 import About from '../components/About';
@@ -6,24 +6,24 @@ import Services from '../components/Services';
 import Gallery from '../components/Gallery';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
-import FloatingContactForm from '../components/FloatingContactForm';
+import Publications from '../components/Publications';
 
 export default function Home() {
   return (
     <>
-      <Helmet>
-        <title>Victor Cunha | Fotografia e Direção Criativa</title>
-        <meta name="description" content="Portfólio de fotografia e direção de arte com estética minimalista e editorial por Victor Cunha." />
-      </Helmet>
+      <SEO 
+        title="Fotografia e Direção Criativa" 
+        description="Portfólio de fotografia e direção de arte com estética minimalista e editorial por Victor Cunha."
+      />
       <main className="min-h-screen bg-surface">
         <NavBar />
         <Hero />
         <Gallery />
         <Services />
         <About />
+        <Publications />
         <Contact />
         <Footer />
-        <FloatingContactForm />
       </main>
     </>
   );

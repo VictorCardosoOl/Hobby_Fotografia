@@ -1,87 +1,136 @@
+import { motion } from 'motion/react';
 import { siteConfig } from '../config';
+import { PORTFOLIO } from '../data';
+
+const MiddleColumn = () => (
+  <motion.div 
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 1, delay: 0.5 }}
+    className="hidden md:flex w-full lg:w-[35%] h-full bg-surface-alt flex-col px-6 pb-6 pt-24 md:px-8 md:pb-8 md:pt-28 lg:px-12 lg:pb-12 lg:pt-32 lg:border-r border-ink/10"
+  >
+    <div className="text-[10px] md:text-xs uppercase tracking-widest font-medium text-neutral-500 mb-8 lg:mb-12">
+      Featured Project
+    </div>
+    
+    <div className="mb-6 lg:mb-8">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif leading-[1.1] tracking-tight text-ink flex flex-col">
+        <span>Visual Identity</span>
+        <span className="italic font-light text-neutral-600 mt-1">House of Honey</span>
+      </h2>
+    </div>
+
+    <div className="flex-1 relative mb-6 lg:mb-8 w-full overflow-hidden bg-neutral-200">
+      <img 
+        src={PORTFOLIO[0].images?.[0] || PORTFOLIO[0].url} 
+        alt="Featured Project" 
+        className="absolute inset-0 w-full h-full object-cover" 
+      />
+    </div>
+
+    <div className="text-[9px] md:text-[10px] text-neutral-600 font-sans leading-relaxed uppercase tracking-widest">
+      <div className="flex justify-between mb-3 pb-3 border-b border-ink/10 font-semibold">
+        <span>Creative Direction, Photography</span>
+        <span>{siteConfig.firstName.toUpperCase()}</span>
+      </div>
+      <p className="normal-case tracking-normal text-xs lg:text-sm font-light opacity-80 leading-[1.6]">
+        Worked alongside an amazing team to elevate their identity, crafting a visual world that felt inviting and bold while celebrating their love of art, fashion, and vintage interiors.
+      </p>
+    </div>
+  </motion.div>
+);
+
+const RightColumn = () => (
+  <motion.div 
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 1, delay: 0.8 }}
+    className="hidden lg:flex w-[20%] h-full flex-col divide-y divide-ink/10"
+  >
+    <div className="h-1/3 relative group overflow-hidden bg-neutral-200">
+      <div className="absolute top-4 left-4 z-20 text-[10px] text-white uppercase tracking-widest font-medium mix-blend-difference">
+        Image Archive
+      </div>
+      <img 
+        src={PORTFOLIO[1].images?.[0] || PORTFOLIO[1].url} 
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+        alt="Archive 1"
+      />
+    </div>
+    <div className="h-1/3 relative group overflow-hidden bg-neutral-200">
+      <img 
+        src={PORTFOLIO[2].images?.[0] || PORTFOLIO[2].url} 
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+        alt="Archive 2"
+      />
+    </div>
+    <div className="h-1/3 relative group overflow-hidden bg-neutral-200">
+      <img 
+        src={PORTFOLIO[3].images?.[0] || PORTFOLIO[3].url} 
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+        alt="Archive 3"
+      />
+    </div>
+  </motion.div>
+);
 
 export default function Hero() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } 
+    }
+  };
+
   return (
-    <section className="h-screen w-full flex flex-col md:flex-row overflow-hidden border-t-[4px] border-[#D35400]">
+    <section className="relative h-screen w-full flex flex-col lg:flex-row overflow-hidden text-ink">
       
-      {/* Left Column (50%) */}
-      <div className="w-full md:w-1/2 h-full bg-[#D8D6CF] flex flex-col justify-between border-r border-ink/10 relative pt-24 md:pt-32">
-        <div className="p-4 md:px-8 font-serif italic text-xl text-ink">
-          About
-        </div>
-        
-        <div className="relative w-full px-4 md:px-8 pb-4">
-          <h1 className="font-serif text-[15vw] md:text-[7vw] leading-[0.8] tracking-tighter text-ink flex flex-wrap md:flex-nowrap items-end -ml-1">
+      {/* Left Column */}
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full lg:w-[45%] h-full bg-surface flex flex-col justify-between px-6 pb-6 pt-24 md:px-8 md:pb-8 md:pt-28 lg:px-12 lg:pb-12 lg:pt-32 lg:border-r border-ink/10 relative"
+      >
+        <div className="mt-auto pb-4 md:pb-0">
+          <motion.h1 
+            variants={itemVariants}
+            className="font-serif text-[4rem] md:text-[5.5rem] lg:text-[7.5rem] leading-[0.85] tracking-tight text-ink flex flex-col"
+          >
             <span>{siteConfig.firstName}</span>
-            <span className="font-light">{siteConfig.lastName}</span>
-          </h1>
-          <div className="absolute bottom-6 left-8 text-white font-bold font-sans text-xl md:text-3xl tracking-widest drop-shadow-sm">
-            WEBSITE
-          </div>
+            <span className="italic font-light lg:ml-12 text-neutral-700">{siteConfig.lastName}</span>
+          </motion.h1>
+          <motion.div variants={itemVariants} className="mt-8 flex gap-6 items-center">
+            <a 
+              href="#portfolio" 
+              className="text-xs uppercase tracking-widest font-medium hover:opacity-60 transition-opacity border-b border-ink/20 pb-1 hover:border-ink"
+            >
+              Portfólio
+            </a>
+            <a 
+              href="#contact" 
+              className="text-xs uppercase tracking-widest font-medium hover:opacity-60 transition-opacity border-b border-ink/20 pb-1 hover:border-ink"
+            >
+              Contato
+            </a>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Middle Column (33.3%) */}
-      <div className="w-full md:w-1/3 h-full bg-[#E5E3DB] flex flex-col border-r border-ink/10 pt-20 md:pt-28">
-        <div className="p-4 md:px-6 text-[10px] uppercase tracking-widest text-ink font-sans border-b border-ink/10">
-          Featured Project
-        </div>
-        
-        <div className="p-4 md:px-6 pt-6 pb-6">
-          <h2 className="text-2xl md:text-3xl font-sans text-ink tracking-tight mb-1">Visual Identity</h2>
-          <p className="text-2xl md:text-3xl font-serif italic text-ink/70">House of Honey</p>
-        </div>
-        
-        <div className="flex-grow w-full px-4 md:px-6 pb-4 overflow-hidden">
-          <img
-            src="/hero_mid.png"
-            alt="Featured project"
-            className="w-full h-full object-cover object-center mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 opacity-90 shadow-sm"
-          />
-        </div>
-        
-        <div className="px-4 md:px-6 pb-2 flex justify-between items-start text-[9px] uppercase font-sans text-ink/60">
-          <span>Creative Direction, Photography and Styling</span>
-          <span>BUCK</span>
-        </div>
-        
-        <div className="px-4 md:px-6 pb-8">
-          <p className="text-[11px] text-ink/80 leading-relaxed font-sans text-justify">
-            While at BUCK, Emily, alongside an amazing team, worked with California-based interior design studio House of Honey to elevate their identity crafting a visual world that felt inviting and bold while celebrating their love of art, fashion, and vintage interiors.
-          </p>
-        </div>
-      </div>
+      <MiddleColumn />
+      <RightColumn />
 
-      {/* Right Column (16.6%) */}
-      <div className="hidden md:flex w-1/6 h-full flex-col bg-ink pt-20 md:pt-28 bg-[#E5E3DB]">
-        <div className="h-1/3 w-full border-b border-ink/10 relative overflow-hidden group">
-          <div className="absolute top-2 left-2 z-10 text-[9px] uppercase tracking-widest text-ink/50 font-bold bg-white/50 px-2 py-1 rounded-sm backdrop-blur-sm">
-            Image Archive
-          </div>
-          <img
-             src="/hero_right_1.png"
-             alt="Gallery 1"
-             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-        
-        <div className="h-1/3 w-full border-b border-ink/10 relative overflow-hidden group">
-          <img
-             src="/hero_right_2.png"
-             alt="Gallery 2"
-             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-        
-        <div className="h-1/3 w-full relative overflow-hidden group">
-           <img
-             src="/hero_right_3.png"
-             alt="Gallery 3"
-             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-      </div>
-      
     </section>
   );
 }
+

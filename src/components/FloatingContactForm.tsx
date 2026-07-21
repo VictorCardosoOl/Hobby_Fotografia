@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { X, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config';
 
 export default function FloatingContactForm() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [isDismissed, setIsDismissed] = useState<boolean>(false);
   
   const { scrollYProgress } = useScroll();
 
@@ -14,7 +14,7 @@ export default function FloatingContactForm() {
 
   useEffect(() => {
     return scrollYProgress.on('change', (latest) => {
-      // Exibir quando rolar 80% ou mais da página (last 20%)
+      // Show when scrolling past 80%
       if (latest > 0.8 && !isDismissed) {
         setIsVisible(true);
       } else if (latest < 0.75 && !isDismissed) {
@@ -24,17 +24,23 @@ export default function FloatingContactForm() {
     });
   }, [scrollYProgress, isDismissed]);
 
-  const [name, setName] = useState('');
-  const [eventType, setEventType] = useState('Casamento');
+  const [customerName, setCustomerName] = useState<string>('');
+  const [eventType, setEventType] = useState<string>('Casamento');
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = `${siteConfig.contact.messageTemplate}\n\n*Nome:* ${name}\n*Tipo de Evento:* ${eventType}`;
-    const url = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
+  const closeForm = useCallback(() => {
     setIsVisible(false);
     setIsDismissed(true);
-  };
+  }, []);
+
+  const handleWhatsAppSubmit = useCallback((e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customerName || !eventType) return;
+
+    const text = `${siteConfig.contact.messageTemplate}\n\n*Nome:* ${customerName}\n*Tipo de Evento:* ${eventType}`;
+    const url = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+    closeForm();
+  }, [customerName, eventType, closeForm]);
 
   return (
     <AnimatePresence>
@@ -53,10 +59,7 @@ export default function FloatingContactForm() {
               Vamos conversar?
             </h4>
             <button 
-              onClick={() => {
-                setIsVisible(false);
-                setIsDismissed(true);
-              }}
+              onClick={closeForm}
               className="text-white/60 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
@@ -71,8 +74,8 @@ export default function FloatingContactForm() {
                 type="text" 
                 placeholder="Seu nome"
                 required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
                 className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all placeholder:text-neutral-400 shadow-sm" 
               />
               <select 

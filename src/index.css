@@ -1,14 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap');
+@import "./styles/typography.css";
+@import "./styles/colors.css";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-
-  --color-accent: #D4CDA3;
-  --color-ink: #1C1B19;
-  --color-surface: #FDFCF9;
-  --color-surface-alt: #F4F1EC;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
 }
 
 html {
@@ -24,7 +21,7 @@ body {
 }
 
 .liquid-glass-solid {
-  @apply bg-accent backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_rgba(212,205,163,0.2)] rounded-[2.5rem] hover:bg-[#C9C192] hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(212,205,163,0.35)] transition-all duration-500 text-ink font-semibold;
+  @apply bg-accent backdrop-blur-2xl border border-white/40 shadow-lg shadow-accent/20 rounded-[2.5rem] hover:bg-accent-hover hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/35 transition-all duration-500 text-white font-semibold;
 }
 
 @keyframes award-pulse {
@@ -45,18 +42,18 @@ body {
 .skeleton-shimmer {
   background-image: linear-gradient(
     90deg,
-    rgba(235, 233, 228, 0) 0%,
-    rgba(235, 233, 228, 0.5) 50%,
-    rgba(235, 233, 228, 0) 100%
+    transparent 0%,
+    var(--color-veridian-cream-dark) 50%,
+    transparent 100%
   );
 }
 
 .dark .skeleton-shimmer {
   background-image: linear-gradient(
     90deg,
-    rgba(10, 10, 10, 0) 0%,
+    transparent 0%,
     rgba(255, 255, 255, 0.05) 50%,
-    rgba(10, 10, 10, 0) 100%
+    transparent 100%
   );
 }
 

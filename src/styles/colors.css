@@ -1,0 +1,21 @@
+@theme {
+  /* Centralized Color Palette (Refined Veridian Theme) */
+  --color-veridian-primary: #1D3A5F;
+  --color-veridian-secondary: #12253D;
+  --color-veridian-dark: #0D151C;
+  --color-veridian-light: #5A748C;
+  --color-veridian-cream: #F6F5F2;
+  --color-veridian-cream-dark: #E8E6DF;
+
+  /* App Variables */
+  --color-accent: var(--color-veridian-primary);
+  --color-accent-hover: var(--color-veridian-secondary);
+  --color-ink: var(--color-veridian-dark);
+  --color-ink-light: var(--color-veridian-light);
+  --color-surface: var(--color-veridian-cream);
+  --color-surface-alt: var(--color-veridian-cream-dark);
+  
+  /* Utilities for Footer / Sections */
+  --color-footer-bg: var(--color-veridian-dark);
+  --color-footer-text: var(--color-veridian-cream);
+}
