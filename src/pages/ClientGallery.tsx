@@ -6,23 +6,13 @@ import SEO from '../components/SEO';
 import { PORTFOLIO } from '../data';
 import Lightbox from '../components/Lightbox';
 import { Image } from '../components/Image';
+import { downloadImage } from '../utils/downloadImage';
 
 export default function ClientGallery() {
   const { id } = useParams<{ id: string }>();
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
   const gallery = PORTFOLIO.find(p => p.id === id);
-
-  const handleDownload = useCallback((e: React.MouseEvent, imgUrl: string) => {
-    e.stopPropagation();
-    // Use an actual anchor download trigger instead of alert
-    const link = document.createElement('a');
-    link.href = imgUrl;
-    link.download = `gallery-image-${Date.now()}.jpg`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }, []);
 
   if (!id || !gallery) {
     return <Navigate to="/" />;
@@ -113,7 +103,7 @@ export default function ClientGallery() {
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[2px]">
                    <Download 
                      className="w-6 h-6 text-white scale-50 group-hover:scale-100 transition-transform duration-300" 
-                     onClick={(e) => handleDownload(e, img)}
+                     onClick={(e) => downloadImage(e, img)}
                    />
                 </div>
               </motion.div>

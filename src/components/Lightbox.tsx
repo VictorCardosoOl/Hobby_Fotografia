@@ -1,6 +1,7 @@
 import React, { useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
+import { downloadImage } from '../utils/downloadImage';
 
 interface LightboxProps {
   images: string[];
@@ -26,16 +27,6 @@ export default function Lightbox({ images, activeIndex, onClose, onNavigate }: L
     };
   }, [activeIndex, images.length, onClose, onNavigate]);
 
-  const handleDownload = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    const link = document.createElement('a');
-    link.href = images[activeIndex];
-    link.download = `gallery-image-${Date.now()}.jpg`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }, [activeIndex, images]);
-
   return (
     <AnimatePresence>
       <motion.div
@@ -53,7 +44,7 @@ export default function Lightbox({ images, activeIndex, onClose, onNavigate }: L
           </span>
           <div className="flex gap-4">
             <button 
-              onClick={handleDownload}
+              onClick={(e) => downloadImage(e, images[activeIndex])}
               className="liquid-glass p-3 hover:scale-105 active:scale-95 transition-all text-white border-white/20"
               aria-label="Download"
             >

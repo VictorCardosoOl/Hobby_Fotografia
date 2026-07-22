@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import React, { useState, useCallback } from 'react';
 import { X, MessageCircle, Plus } from 'lucide-react';
+import { generateWhatsappLink } from '../utils/whatsapp';
 
 interface FaqItem {
   q: string;
@@ -30,10 +31,17 @@ export default function Contact() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   
-  const [customerName, setCustomerName] = useState<string>('');
-  const [eventType, setEventType] = useState<string>('Casamento');
-  const [eventDate, setEventDate] = useState<string>('');
-  const [eventDetails, setEventDetails] = useState<string>('');
+  const [formData, setFormData] = useState({
+    name: '',
+    type: 'Casamento',
+    date: '',
+    details: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
 
   const toggleFaq = useCallback((index: number) => {
     setOpenFaqIndex(prevIndex => (prevIndex === index ? null : index));
@@ -44,13 +52,12 @@ export default function Contact() {
 
   const handleWhatsAppSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName || !eventType) return;
+    if (!formData.name || !formData.type) return;
 
-    const text = `Olá Victor! Gostaria de solicitar um orçamento.\n\n*Nome:* ${customerName}\n*Tipo de Evento:* ${eventType}\n*Data Prevista:* ${eventDate}\n*Detalhes:* ${eventDetails}`;
-    const url = `https://wa.me/5511999999999?text=${encodeURIComponent(text)}`;
+    const url = generateWhatsappLink(formData);
     window.open(url, '_blank');
     closeModal();
-  }, [customerName, eventType, eventDate, eventDetails, closeModal]);
+  }, [formData, closeModal]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -179,17 +186,19 @@ export default function Contact() {
                   <label className="text-[10px] font-medium tracking-[0.2em] uppercase text-neutral-400">Nome Completo</label>
                   <input 
                     type="text" 
+                    name="name"
                     required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
+                    value={formData.name}
+                    onChange={handleInputChange}
                     className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all" 
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-medium tracking-[0.2em] uppercase text-neutral-400">Tipo de Evento/Ensaio</label>
                   <select 
-                    value={eventType}
-                    onChange={(e) => setEventType(e.target.value)}
+                    name="type"
+                    value={formData.type}
+                    onChange={handleInputChange}
                     className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all appearance-none cursor-pointer"
                   >
                     <option value="Casamento" className="bg-white">Casamento / Elopement</option>
@@ -202,9 +211,10 @@ export default function Contact() {
                   <label className="text-[10px] font-medium tracking-[0.2em] uppercase text-neutral-400">Data Prevista</label>
                   <input 
                     type="text" 
+                    name="date"
                     placeholder="Ex: 24/10/2026"
-                    value={eventDate}
-                    onChange={(e) => setEventDate(e.target.value)}
+                    value={formData.date}
+                    onChange={handleInputChange}
                     className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all placeholder:text-neutral-400" 
                   />
                 </div>
@@ -212,8 +222,9 @@ export default function Contact() {
                   <label className="text-[10px] font-medium tracking-[0.2em] uppercase text-neutral-400">Mais Detalhes</label>
                   <textarea 
                     rows={3}
-                    value={eventDetails}
-                    onChange={(e) => setEventDetails(e.target.value)}
+                    name="details"
+                    value={formData.details}
+                    onChange={handleInputChange}
                     className="w-full bg-surface-alt border-none rounded-2xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
                   ></textarea>
                 </div>

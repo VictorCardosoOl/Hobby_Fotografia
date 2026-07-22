@@ -49,16 +49,16 @@ export default function Footer() {
                 Você pode acompanhar o que estamos fazendo por toda parte!
               </p>
               <div className="flex gap-3 pt-1">
-                 <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
+                 <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
                    <Linkedin className="w-5 h-5 fill-current" />
                  </a>
-                 <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
+                 <a href={siteConfig.socials.youtube} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
                    <Youtube className="w-5 h-5 fill-current" />
                  </a>
                  <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
                    <Instagram className="w-5 h-5" />
                  </a>
-                 <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
+                 <a href={siteConfig.socials.twitter} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
                    <Twitter className="w-5 h-5 fill-current" />
                  </a>
               </div>

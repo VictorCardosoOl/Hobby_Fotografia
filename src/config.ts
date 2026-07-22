@@ -8,7 +8,10 @@ export const siteConfig = {
   socials: {
     instagram: "https://instagram.com",
     behance: "https://behance.net",
-    pinterest: "https://pinterest.com"
+    pinterest: "https://pinterest.com",
+    linkedin: "https://linkedin.com",
+    youtube: "https://youtube.com",
+    twitter: "https://twitter.com"
   },
   contact: {
     whatsapp: "5511999999999",
