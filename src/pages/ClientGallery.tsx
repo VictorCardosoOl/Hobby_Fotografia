@@ -3,7 +3,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Download, Share2, ArrowLeft } from 'lucide-react';
 import SEO from '../components/SEO';
-import { PORTFOLIO } from '../data';
+import { PORTFOLIO, ProjectImage } from '../data';
 import Lightbox from '../components/Lightbox';
 import { Image } from '../components/Image';
 import { downloadImage } from '../utils/downloadImage';
@@ -18,14 +18,15 @@ export default function ClientGallery() {
     return <Navigate to="/" />;
   }
 
-  const galleryImages = gallery.images || [gallery.url];
+  const galleryImagesRaw = gallery.images || [gallery.url];
+  const galleryImageUrls = galleryImagesRaw.map(img => typeof img === 'string' ? img : img.url);
 
   return (
     <div className="min-h-screen bg-surface text-ink">
       <SEO 
         title={`${gallery.title} | Álbum Digital`} 
         description={`Galeria exclusiva de fotos: ${gallery.title}`} 
-        image={galleryImages[0]}
+        image={galleryImageUrls[0]}
       />
 
       {/* Hero Header */}
@@ -75,39 +76,64 @@ export default function ClientGallery() {
 
       {/* Masonry Image Grid */}
       <main className="max-w-[2560px] mx-auto p-4 md:p-8 2xl:px-12 3xl:px-20 py-20 2xl:py-32 3xl:py-48">
-        <div className="columns-1 sm:columns-2 lg:columns-3 2xl:columns-4 3xl:columns-5 gap-4 md:gap-8 space-y-4 md:space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-16 gap-x-8">
           <AnimatePresence>
-            {galleryImages.map((img: string, i: number) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "50px" }}
-                transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
-                className="relative group break-inside-avoid cursor-pointer overflow-hidden rounded-3xl focus:outline-none focus-visible:ring-4 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                onClick={() => setActivePhotoIndex(i)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    setActivePhotoIndex(i);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label={`View photo ${i + 1} full screen`}
-              >
-                <Image 
-                  src={img} 
-                  alt={`Photo ${i + 1}`} 
-                  className="w-full bg-neutral-100 min-h-[200px]"
-                />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[2px]">
-                   <Download 
-                     className="w-6 h-6 text-white scale-50 group-hover:scale-100 transition-transform duration-300" 
-                     onClick={(e) => downloadImage(e, img)}
-                   />
-                </div>
-              </motion.div>
-            ))}
+            {galleryImagesRaw.map((imgItem: string | ProjectImage, i: number) => {
+              const isObj = typeof imgItem !== 'string';
+              const url = isObj ? imgItem.url : imgItem;
+              const title = isObj ? imgItem.title : null;
+              const caption = isObj ? imgItem.caption : null;
+              const layout = isObj ? imgItem.layout : 'full';
+              
+              let colSpan = 'md:col-span-12';
+              if (layout === 'narrow') colSpan = 'md:col-span-5';
+              else if (layout === 'wide') colSpan = 'md:col-span-7';
+
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "50px" }}
+                  transition={{ duration: 0.6, delay: (i % 2) * 0.1 }}
+                  className={`relative group break-inside-avoid ${colSpan} flex flex-col`}
+                >
+                  <div
+                    className="relative cursor-pointer overflow-hidden rounded-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface w-full flex-grow"
+                    onClick={() => setActivePhotoIndex(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setActivePhotoIndex(i);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`View photo ${i + 1} full screen`}
+                  >
+                    <Image 
+                      src={url} 
+                      alt={title || `Photo ${i + 1}`} 
+                      className="w-full bg-[#f4f0eb] min-h-[300px]"
+                      imageClassName="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[1px]">
+                       <Download 
+                         className="w-6 h-6 text-white scale-50 group-hover:scale-100 transition-transform duration-300" 
+                         onClick={(e) => downloadImage(e, url)}
+                       />
+                    </div>
+                  </div>
+                  
+                  {/* Legenda Artística da Referência */}
+                  {(title || caption) && (
+                    <div className="mt-4 flex flex-col gap-2">
+                      {title && <h3 className="text-[10px] md:text-xs font-bold tracking-[0.15em] uppercase text-ink">{title}</h3>}
+                      {caption && <p className="text-neutral-500 font-sans text-xs md:text-sm font-light leading-relaxed max-w-sm">{caption}</p>}
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </div>
       </main>
@@ -120,7 +146,7 @@ export default function ClientGallery() {
 
       {activePhotoIndex !== null && (
         <Lightbox 
-          images={galleryImages} 
+          images={galleryImageUrls} 
           activeIndex={activePhotoIndex} 
           onClose={() => setActivePhotoIndex(null)} 
           onNavigate={setActivePhotoIndex} 

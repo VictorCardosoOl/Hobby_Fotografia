@@ -99,6 +99,14 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index, onClick }
           {item.category}
         </span>
       </div>
+      
+      {item.caption && (
+        <div className="px-4 mt-2">
+          <p className="text-neutral-500 font-sans text-sm md:text-base font-light leading-relaxed max-w-lg opacity-90">
+            {item.caption}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

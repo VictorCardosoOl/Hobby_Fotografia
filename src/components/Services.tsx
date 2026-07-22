@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface ServiceData {
   id: number;
@@ -24,39 +25,59 @@ const SERVICES: ServiceData[] = [
   }
 ];
 
-const ServiceCard = ({ service, index }: { key?: string | number, service: ServiceData, index: number }) => (
+const ServiceRow = ({ service, index }: { service: ServiceData, index: number }) => (
   <motion.div
-    initial={{ opacity: 0, y: 30 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.8, delay: index * 0.2, ease: [0.16, 1, 0.3, 1] }}
-    className="group space-y-6 bg-surface p-10 border-t border-neutral-200/50 hover:border-ink/60 transition-colors duration-500"
+    viewport={{ once: true, margin: "-50px" }}
+    transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+    className="group flex flex-col md:flex-row py-12 md:py-16 border-b border-neutral-300/40 hover:border-ink transition-colors duration-500 cursor-pointer"
   >
-    <span className="font-serif italic text-[clamp(1.5rem,3vw,2.5rem)] text-neutral-400 group-hover:text-ink/60 transition-colors">0{index + 1}</span>
-    <h3 className="font-serif text-[clamp(1.5rem,3vw,2.5rem)] text-ink leading-tight tracking-normal">{service.title}</h3>
-    <p className="font-sans text-neutral-500 text-[clamp(0.875rem,1.5vw,1.125rem)] font-light leading-relaxed">
-      {service.description}
-    </p>
+    <div className="md:w-1/5 font-sans text-[10px] md:text-xs tracking-[0.2em] uppercase text-neutral-400 group-hover:text-ink transition-colors mt-2 md:mt-4">
+      0{index + 1}
+    </div>
+    <div className="md:w-2/5 font-serif text-[clamp(2rem,3.5vw,3rem)] text-ink mt-4 md:mt-0 leading-none">
+      {service.title}
+    </div>
+    <div className="md:w-2/5 flex flex-col justify-between mt-6 md:mt-0 pl-0 md:pl-12">
+      <p className="font-sans text-neutral-500 text-sm md:text-base leading-relaxed font-light group-hover:text-ink/80 transition-colors">
+        {service.description}
+      </p>
+      <div className="mt-8 flex justify-start md:justify-end">
+         <ArrowUpRight className="w-5 h-5 text-neutral-300 group-hover:text-ink transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+      </div>
+    </div>
   </motion.div>
 );
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 md:py-32 2xl:py-48 3xl:py-64 bg-surface-alt px-4 md:px-8 2xl:px-12 3xl:px-20 border-t border-neutral-200">
-      <div className="max-w-[2560px] mx-auto">
+    <section id="services" className="py-24 md:py-32 2xl:py-48 3xl:py-64 bg-[#fcf8f2] px-4 md:px-8 2xl:px-12 3xl:px-20 border-t border-neutral-200">
+      <div className="max-w-[1440px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="mb-16 text-center md:text-left"
+          className="mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-start md:items-end gap-8"
         >
-          <h2 className="font-serif text-[clamp(2.5rem,6vw,6rem)] text-ink tracking-wide">Serviços e <span className="italic font-light text-neutral-500">Abordagem</span></h2>
+          <div>
+            <span className="block font-sans text-[10px] md:text-xs tracking-[0.2em] uppercase text-neutral-500 mb-6">
+              Expertise
+            </span>
+            <h2 className="font-serif text-[clamp(2.5rem,5vw,5rem)] text-ink tracking-tight leading-none">
+              Serviços & <br />
+              <span className="italic font-light text-neutral-500">Abordagem</span>
+            </h2>
+          </div>
+          <p className="font-sans text-neutral-500 text-sm md:text-base font-light max-w-sm leading-relaxed">
+            Nós não apenas tiramos fotos; nós esculpimos a luz para contar histórias duradouras. Descubra nossas especialidades.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-12">
+        <div className="border-t border-neutral-300/40 flex flex-col">
           {SERVICES.map((srv, idx) => (
-            <ServiceCard key={srv.id} service={srv} index={idx} />
+            <ServiceRow key={srv.id} service={srv} index={idx} />
           ))}
         </div>
       </div>

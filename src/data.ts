@@ -1,3 +1,10 @@
+export interface ProjectImage {
+  url: string;
+  title?: string;
+  caption?: string;
+  layout?: 'narrow' | 'wide' | 'full';
+}
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -6,7 +13,8 @@ export interface PortfolioItem {
   aspect: 'portrait' | 'landscape';
   date?: string;
   location?: string;
-  images?: string[];
+  images?: (ProjectImage | string)[];
+  caption?: string;
 }
 
 export const PORTFOLIO: PortfolioItem[] = [
@@ -19,10 +27,24 @@ export const PORTFOLIO: PortfolioItem[] = [
     date: '10 Outubro, 2025',
     location: 'São Paulo, SP',
     images: [
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
-    ]
+      {
+        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200',
+        title: 'QUALITY',
+        caption: 'We understand quality as the interplay between material and craftsmanship. Only what is functionally convincing and aesthetically moving finds its place at SHAYE.',
+        layout: 'narrow'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200',
+        title: 'PARTNERSHIP & SENSE OF SPACE',
+        caption: 'We choose our partners with the same care with which we design spaces - people who share our understanding of quality and our vision. Together, we create places that endure - in architecture, atmosphere, and feeling.',
+        layout: 'wide'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
+        layout: 'full'
+      }
+    ],
+    caption: 'Compreendemos a fotografia como a interação entre a luz e a expressão. Somente o que captura genuinamente a essência humana encontra seu espaço nesta coleção.'
   },
   {
     id: 'neon-nights',
@@ -35,7 +57,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     images: [
       '/hero_archive_1.jpg',
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200',
-    ]
+    ],
+    caption: 'O caos urbano ordenado pelas luzes neon. Uma exploração silenciosa da atmosfera e do ritmo da vida moderna nas metrópoles.'
   },
   {
     id: 'silent-peaks',

@@ -1,85 +1,73 @@
-import { motion } from 'motion/react';
-import { Instagram, Linkedin, Youtube, Twitter, ArrowRight } from 'lucide-react';
+import React from 'react';
 import { siteConfig } from '../config';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-footer-bg text-footer-text pt-16 md:pt-24 2xl:pt-32 3xl:pt-48 pb-12 3xl:pb-24 px-6 md:px-12 lg:px-20 2xl:px-24 3xl:px-32 relative overflow-hidden">
-      {/* Subtle decorative background lines */}
-      <svg className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-        <path d="M -100,200 Q 400,-100 1100,300" fill="transparent" stroke="currentColor" strokeWidth="1" />
-        <path d="M -100,250 Q 500,-50 1100,350" fill="transparent" stroke="currentColor" strokeWidth="1" />
-      </svg>
-      
-      <div className="max-w-[2560px] mx-auto flex flex-col justify-between min-h-[600px] w-full">
-        
-        <div className="flex flex-col lg:flex-row justify-between w-full h-full relative z-10 gap-16 lg:gap-8">
-          
-          {/* Left Column: Branding and Links */}
-          <div className="flex flex-col gap-12 lg:gap-24">
-            <h2 className="font-serif text-[clamp(3rem,8vw,7rem)] tracking-tight leading-none">
-              {siteConfig.firstName} {siteConfig.lastName}
-            </h2>
-            
-            <nav className="flex flex-col gap-2 md:gap-3">
-              <a href="#portfolio" className="font-serif text-[clamp(2.5rem,6vw,5.5rem)] hover:opacity-70 transition-opacity w-fit">Portfólio</a>
-              <a href="#services" className="font-serif text-[clamp(2.5rem,6vw,5.5rem)] hover:opacity-70 transition-opacity w-fit">Serviços</a>
-              <a href="#about" className="font-serif text-[clamp(2.5rem,6vw,5.5rem)] hover:opacity-70 transition-opacity w-fit">Sobre</a>
-              <a href="#contact" className="font-serif text-[clamp(2.5rem,6vw,5.5rem)] hover:opacity-70 transition-opacity w-fit">Contato</a>
-            </nav>
-          </div>
-          
-          {/* Right Column: Newsletter and Social */}
-          <div className="flex flex-col gap-16 max-w-md w-full lg:pt-4">
-            <div className="space-y-4">
-              <h3 className="font-sans text-[clamp(1.25rem,2vw,1.5rem)] font-medium tracking-wide">Newsletter</h3>
-              <p className="font-sans text-[clamp(0.875rem,1.5vw,1rem)] opacity-90 leading-relaxed font-light">
-                Seu recurso rápido para novas ideias, ferramentas, webinars, workshops e próximos eventos. Acompanhe nosso trabalho criativo de perto.
-              </p>
-              <button className="mt-2 bg-footer-text text-footer-bg px-5 py-2.5 rounded-full font-medium flex items-center gap-2 hover:bg-white transition-colors text-sm w-fit">
-                Inscrever-se <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              <h3 className="font-sans text-[clamp(1.25rem,2vw,1.5rem)] font-medium tracking-wide">Vamos nos Conectar</h3>
-              <p className="font-sans text-[clamp(0.875rem,1.5vw,1rem)] opacity-90 leading-relaxed font-light">
-                Você pode acompanhar o que estamos fazendo por toda parte!
-              </p>
-              <div className="flex gap-3 pt-1">
-                 <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
-                   <Linkedin className="w-5 h-5 fill-current" />
-                 </a>
-                 <a href={siteConfig.socials.youtube} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
-                   <Youtube className="w-5 h-5 fill-current" />
-                 </a>
-                 <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
-                   <Instagram className="w-5 h-5" />
-                 </a>
-                 <a href={siteConfig.socials.twitter} target="_blank" rel="noopener noreferrer" className="bg-footer-text text-footer-bg p-2.5 rounded-full hover:bg-white transition-colors">
-                   <Twitter className="w-5 h-5 fill-current" />
-                 </a>
-              </div>
-            </div>
-          </div>
-          
+    <footer className="bg-[#fcf8f2] text-[#8c3b3b] flex flex-col font-sans w-full">
+      {/* Top Section */}
+      <div className="flex flex-col md:flex-row justify-between items-center md:items-start p-6 md:p-12 3xl:p-20 text-sm md:text-base font-bold tracking-widest uppercase">
+        <div className="hidden md:block w-32">
+          COACHING
         </div>
         
-        {/* Bottom Section: Legal and Credits */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mt-24 md:mt-32 text-[clamp(0.625rem,1vw,0.875rem)] font-sans tracking-wide opacity-80 gap-6 relative z-10 border-t border-footer-text/20 pt-8 lg:border-none lg:pt-0">
-          <div className="space-y-2">
-            <p>Dúvidas podem ser enviadas para <a href={`mailto:${siteConfig.email}`} className="underline hover:opacity-70 transition-opacity">{siteConfig.email}</a></p>
-            <p>Copyright {currentYear} | Todos os direitos reservados {siteConfig.name} | <a href="#privacy" className="underline hover:opacity-70 transition-opacity">Aviso de Privacidade</a></p>
+        <div className="text-center font-normal normal-case max-w-2xl mx-auto text-[clamp(1.25rem,2.5vw,2rem)] leading-tight mb-8 md:mb-0">
+          Design & Direção Criativa <br/>
+          para um mundo mais autêntico, íntimo e belo.
+        </div>
+        
+        <div className="hidden md:block w-32 text-right">
+          DESIGN
+        </div>
+      </div>
+
+      {/* Middle Section (The Romantic Story) */}
+      <div className="border-t border-b border-[#8c3b3b]/30">
+        <div className="max-w-[2560px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#8c3b3b]/30">
+          
+          {/* Column 1 */}
+          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
+            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
+              Tudo começou com um olhar. Um instante roubado onde a luz tocou o mundo de uma forma que as palavras não conseguiriam descrever. Criei este espaço porque precisava de um refúgio para esses momentos. Um lugar onde a efemeridade da vida pudesse ser eternizada não apenas como pixels, mas como fragmentos da alma.
+            </p>
           </div>
           
-          <div className="space-y-2 text-left md:text-right">
-            <p>Design: {siteConfig.name}</p>
-            <p>Fotos: {siteConfig.name}</p>
+          {/* Column 2 */}
+          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
+            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
+              Cada linha de código deste site foi tecida com o mesmo cuidado com que ajusto o foco de uma lente. Não se tratava apenas de construir um portfólio, mas de erguer um altar para as nossas memórias. Um santuário digital onde a autenticidade e a vulnerabilidade pudessem respirar livremente, longe do caos frenético das redes sociais.
+            </p>
+          </div>
+          
+          {/* Column 3 */}
+          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
+            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
+              Este é o nosso espaço íntimo. Um convite para você desacelerar e observar o mundo através dos meus olhos. Espero que, ao passear por essas galerias, você sinta a mesma paixão e o mesmo amor que dediquei a cada clique e a cada vírgula escrita aqui. Porque, no fim das contas, a arte é apenas a nossa maneira mais bonita de dizer: "eu estive aqui, e eu amei".
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Bottom Section */}
+      <div className="flex justify-between items-center p-6 md:p-12 3xl:p-20 text-sm md:text-base font-bold tracking-widest uppercase">
+        <div className="w-32">
+          <a href="#about" className="hover:opacity-70 transition-opacity">QUEM SOU</a>
+        </div>
+        
+        <div className="text-center font-normal normal-case text-xs md:text-sm tracking-wide flex flex-col items-center gap-2">
+          <span className="opacity-80">© {currentYear} {siteConfig.name}</span>
+          <div className="flex gap-4">
+            <a href="#imprint" className="hover:opacity-70 transition-opacity">imprint</a>
+            <a href="#privacy" className="hover:opacity-70 transition-opacity">privacy policy</a>
+            <a href="#contact" className="hover:opacity-70 transition-opacity">contact</a>
           </div>
         </div>
         
+        <div className="w-32 text-right">
+          <a href="#contact" className="hover:opacity-70 transition-opacity">CONTATO</a>
+        </div>
       </div>
     </footer>
   );
