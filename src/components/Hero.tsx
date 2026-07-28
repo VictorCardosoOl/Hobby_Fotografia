@@ -10,32 +10,42 @@ const MiddleColumn = () => (
     className="hidden md:flex w-full lg:w-[35%] h-full bg-surface-alt flex-col px-6 pb-6 pt-24 md:px-8 md:pb-8 md:pt-28 lg:px-12 lg:pb-12 lg:pt-32 lg:border-r border-ink/10"
   >
     <div className="text-[10px] md:text-xs uppercase tracking-widest font-medium text-neutral-500 mb-8 lg:mb-12">
-      Featured Project
+      Projeto em Destaque
     </div>
     
     <div className="mb-6 lg:mb-8">
       <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif leading-[1.1] tracking-tight text-ink flex flex-col">
-        <span>Visual Identity</span>
-        <span className="italic font-light text-neutral-600 mt-1">House of Honey</span>
+        <span>{PORTFOLIO[0].category}</span>
+        <span className="italic font-light text-neutral-600 mt-1">{PORTFOLIO[0].title}</span>
       </h2>
     </div>
 
     <div className="flex-1 relative mb-6 lg:mb-8 w-full overflow-hidden bg-neutral-200">
       <img 
-        src={PORTFOLIO[0].images?.[0] || PORTFOLIO[0].url} 
+        src={PORTFOLIO[0].url} 
         alt="Featured Project" 
         className="absolute inset-0 w-full h-full object-cover" 
       />
     </div>
 
-    <div className="text-[9px] md:text-[10px] text-neutral-600 font-sans leading-relaxed uppercase tracking-widest">
-      <div className="flex justify-between mb-3 pb-3 border-b border-ink/10 font-semibold">
-        <span>Creative Direction, Photography</span>
-        <span>{siteConfig.firstName.toUpperCase()}</span>
+    <div className="text-[9px] md:text-[10px] text-neutral-600 font-sans leading-relaxed uppercase tracking-widest flex flex-col justify-between mt-auto">
+      <div>
+        <div className="flex justify-between mb-3 pb-3 border-b border-ink/10 font-semibold">
+          <span>{PORTFOLIO[0].category}, Fotografia</span>
+          <span>{siteConfig.firstName.toUpperCase()}</span>
+        </div>
+        <p className="normal-case tracking-normal text-xs lg:text-sm font-light opacity-80 leading-[1.6]">
+          {PORTFOLIO[0].caption || 'Explorando novas perspectivas através das lentes.'}
+        </p>
       </div>
-      <p className="normal-case tracking-normal text-xs lg:text-sm font-light opacity-80 leading-[1.6]">
-        Worked alongside an amazing team to elevate their identity, crafting a visual world that felt inviting and bold while celebrating their love of art, fashion, and vintage interiors.
-      </p>
+      <div className="mt-8">
+        <a 
+          href={`/album/${PORTFOLIO[0].id}`} 
+          className="inline-flex items-center justify-center bg-ink text-surface px-6 py-3 text-[10px] tracking-[0.2em] font-medium uppercase hover:bg-neutral-800 transition-colors"
+        >
+          Ver Projeto Completo
+        </a>
+      </div>
     </div>
   </motion.div>
 );
@@ -52,21 +62,21 @@ const RightColumn = () => (
         Image Archive
       </div>
       <img 
-        src={PORTFOLIO[1].images?.[0] || PORTFOLIO[1].url} 
+        src={PORTFOLIO[1].url} 
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
         alt="Archive 1"
       />
     </div>
     <div className="h-1/3 relative group overflow-hidden bg-neutral-200">
       <img 
-        src={PORTFOLIO[2].images?.[0] || PORTFOLIO[2].url} 
+        src={PORTFOLIO[2].url} 
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
         alt="Archive 2"
       />
     </div>
     <div className="h-1/3 relative group overflow-hidden bg-neutral-200">
       <img 
-        src={PORTFOLIO[3].images?.[0] || PORTFOLIO[3].url} 
+        src={PORTFOLIO[3].url} 
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
         alt="Archive 3"
       />

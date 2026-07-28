@@ -12,8 +12,8 @@
   --color-accent-hover: var(--color-veridian-secondary);
   --color-ink: var(--color-veridian-dark);
   --color-ink-light: var(--color-veridian-light);
-  --color-surface: var(--color-veridian-cream);
-  --color-surface-alt: var(--color-veridian-cream-dark);
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FFFFFF;
   
   /* Utilities for Footer / Sections */
   --color-footer-bg: var(--color-veridian-dark);

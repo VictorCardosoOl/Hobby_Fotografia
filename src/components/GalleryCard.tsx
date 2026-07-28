@@ -61,9 +61,10 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, index, onClick }
                 layoutId={`image-${item.id}`}
                 src={item.url} 
                 alt={item.title}
-                style={{ scale: isMobile ? 1 : 1.35, y: yParallax }} 
+                style={{ scale: isMobile ? 1 : 1.35, y: yParallax, willChange: 'transform' }} 
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
              />
           </motion.div>
         </div>

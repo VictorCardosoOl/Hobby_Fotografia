@@ -22,36 +22,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Middle Section (The Romantic Story) */}
-      <div className="border-t border-b border-[#8c3b3b]/30">
-        <div className="max-w-[2560px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#8c3b3b]/30">
-          
-          {/* Column 1 */}
-          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
-            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
-              Tudo começou com um olhar. Um instante roubado onde a luz tocou o mundo de uma forma que as palavras não conseguiriam descrever. Criei este espaço porque precisava de um refúgio para esses momentos. Um lugar onde a efemeridade da vida pudesse ser eternizada não apenas como pixels, mas como fragmentos da alma.
-            </p>
-          </div>
-          
-          {/* Column 2 */}
-          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
-            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
-              Cada linha de código deste site foi tecida com o mesmo cuidado com que ajusto o foco de uma lente. Não se tratava apenas de construir um portfólio, mas de erguer um altar para as nossas memórias. Um santuário digital onde a autenticidade e a vulnerabilidade pudessem respirar livremente, longe do caos frenético das redes sociais.
-            </p>
-          </div>
-          
-          {/* Column 3 */}
-          <div className="p-8 md:p-12 3xl:p-20 flex items-center">
-            <p className="text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed max-w-md mx-auto">
-              Este é o nosso espaço íntimo. Um convite para você desacelerar e observar o mundo através dos meus olhos. Espero que, ao passear por essas galerias, você sinta a mesma paixão e o mesmo amor que dediquei a cada clique e a cada vírgula escrita aqui. Porque, no fim das contas, a arte é apenas a nossa maneira mais bonita de dizer: "eu estive aqui, e eu amei".
-            </p>
-          </div>
-
-        </div>
-      </div>
-
       {/* Bottom Section */}
-      <div className="flex justify-between items-center p-6 md:p-12 3xl:p-20 text-sm md:text-base font-bold tracking-widest uppercase">
+      <div className="flex justify-between items-center p-6 md:p-12 3xl:p-20 text-sm md:text-base font-bold tracking-widest uppercase border-t border-[#8c3b3b]/30">
         <div className="w-32">
           <a href="#about" className="hover:opacity-70 transition-opacity">QUEM SOU</a>
         </div>

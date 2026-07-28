@@ -77,7 +77,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 2xl:py-48 3xl:py-64 bg-surface-alt px-4 md:px-8 2xl:px-12 3xl:px-20">
+    <section id="contact" className="py-16 md:py-20 lg:py-24 2xl:py-32 bg-surface-alt px-4 md:px-8 2xl:px-12 3xl:px-20">
       <div className="max-w-[2560px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 3xl:gap-16">
         
         {/* Left Column - Sticky Info */}
@@ -109,6 +109,15 @@ export default function Contact() {
               <MessageCircle className="w-5 h-5" />
               Iniciar Orçamento
             </button>
+            
+            <div className="mt-12 flex flex-col gap-4 text-sm font-sans text-neutral-500 font-light">
+              <a href="mailto:hello@victorcunha.com" className="hover:text-ink transition-colors flex items-center gap-2">
+                hello@victorcunha.com
+              </a>
+              <a href="https://instagram.com/victorcunha" target="_blank" rel="noreferrer" className="hover:text-ink transition-colors flex items-center gap-2">
+                @victorcunha
+              </a>
+            </div>
           </motion.div>
         </div>
 
@@ -178,7 +187,8 @@ export default function Contact() {
               
               <h3 className="font-serif text-[clamp(1.5rem,3vw,2.5rem)] text-ink font-light mb-2 tracking-wide">Solicitar <span className="italic text-neutral-500">Orçamento</span></h3>
               <p className="text-neutral-500 font-normal text-sm mb-8">
-                Preencha os detalhes abaixo. Você será redirecionado para o WhatsApp com uma mensagem pré-formatada.
+                Preencha os detalhes abaixo. Você será redirecionado para o WhatsApp com uma mensagem pré-formatada.<br/>
+                <span className="opacity-70 mt-2 block italic">Geralmente respondemos em até 24 horas úteis.</span>
               </p>
 
               <form onSubmit={handleWhatsAppSubmit} className="space-y-6">
